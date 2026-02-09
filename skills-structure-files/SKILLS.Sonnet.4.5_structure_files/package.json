@@ -1,0 +1,22 @@
+{
+  "name": "@project/ai-skills-generator",
+  "version": "1.0.0",
+  "description": "Generates platform-specific AI instruction files from a unified skills directory",
+  "type": "module",
+  "scripts": {
+    "build": "tsx scripts/build-ai-instructions.ts",
+    "build:watch": "tsx scripts/build-ai-instructions.ts --watch",
+    "build:dry-run": "tsx scripts/build-ai-instructions.ts --dry-run --verbose",
+    "build:cursor": "tsx scripts/build-ai-instructions.ts --platforms=cursor",
+    "build:copilot": "tsx scripts/build-ai-instructions.ts --platforms=copilot",
+    "build:claude": "tsx scripts/build-ai-instructions.ts --platforms=claude-code"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
