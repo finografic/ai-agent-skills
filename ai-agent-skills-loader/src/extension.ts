@@ -11,6 +11,12 @@ interface Skill {
   content: string;
 }
 
+const CONTROL_SKILL_FILENAME = 'control.skill.md';
+
+function isControlSkill(skill: Pick<Skill, 'filename'>): boolean {
+  return skill.filename.toLowerCase() === CONTROL_SKILL_FILENAME;
+}
+
 function expandPath(p: string): string {
   if (p.startsWith('~/')) {
     return path.join(os.homedir(), p.slice(2));
@@ -114,14 +120,14 @@ function buildSkillPayload(skills: Skill[], selected: Skill): string {
   let payload = '';
 
   // Minimal skill header
-  payload += `**⚡ ${selected.name}**\n\n`;
+  payload += `⚡ ${selected.name}\n\n`;
 
   // Skill content
   payload += `${skillBody}\n\n`;
 
   // Control directives at the end (less visually intrusive)
-  if (includeControl && !selected.filename.startsWith('00-')) {
-    const controlSkill = skills.find((s) => s.filename.startsWith('00-'));
+  if (includeControl && !isControlSkill(selected)) {
+    const controlSkill = skills.find((s) => isControlSkill(s));
     if (controlSkill) {
       payload += `---\n_${getControlDirectives()}_\n`;
     }
@@ -138,7 +144,7 @@ async function selectSkill(): Promise<{ payload: string; skill: Skill } | undefi
   }
 
   // Filter out control skill from picker (it's auto-included)
-  const pickableSkills = skills.filter((s) => !s.filename.startsWith('00-'));
+  const pickableSkills = skills.filter((s) => !isControlSkill(s));
 
   const items = pickableSkills.map((s) => ({
     label: s.name,
@@ -207,7 +213,7 @@ export function activate(context: vscode.ExtensionContext) {
     }
 
     // Filter out control skill - don't sync as standalone
-    const syncableSkills = skills.filter((s) => !s.filename.startsWith('00-'));
+    const syncableSkills = skills.filter((s) => !isControlSkill(s));
 
     let synced = 0;
     let errors: string[] = [];
@@ -301,7 +307,7 @@ export function activate(context: vscode.ExtensionContext) {
   // Command: Show sync status
   const syncStatusCmd = vscode.commands.registerCommand('ai-skills.syncStatus', async () => {
     const copilotDir = getCopilotPromptsDir();
-    const skills = loadSkills().filter((s) => !s.filename.startsWith('00-'));
+    const skills = loadSkills().filter((s) => !isControlSkill(s));
 
     let status = `📁 Copilot Prompts Directory:\n\n\`${copilotDir}\`\n\n`;
 

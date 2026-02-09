@@ -1,6 +1,6 @@
 # AI Skills System — Roadmap
 
-> A cross-platform AI agenta skills system for GitHub Copilot, Claude Code CLI, Cursor IDE, etc..
+> A cross-platform AI Agent Skills system for GitHub Copilot, Claude Code CLI, Cursor IDE, etc..
 
 ---
 
@@ -23,11 +23,11 @@
 ~/ai-agent-skills/
 ├── README.md
 ├── skills/
-│   ├── 00-control.skill.md       # Base behavior (auto-included)
-│   ├── 01-file-anatomy.skill.md  # Visual file breakdown
-│   ├── 02-pr-diff-analysis.skill.md
-│   ├── 03-commit-craft.skill.md
-│   ├── 04-demo.skill.md          # Full workflow
+│   ├── control.skill.md          # Base behavior (auto-included)
+│   ├── file-anatomy.skill.md     # Visual file breakdown
+│   ├── pr-diff-analysis.skill.md
+│   ├── commit-craft.skill.md
+│   ├── demo-workflow.skill.md    # Full workflow
 │   └── TEMPLATE.skill.md
 ├── demo/
 │   └── DEMO.md                   # Demo guide
@@ -149,6 +149,7 @@ Monitor these VSCode proposed APIs for graduation to stable:
 | `mcpConfigurationProvider`    | MCP server configuration        | Proposed                  |
 
 **Where to monitor:**
+
 - [VSCode Release Notes](https://code.visualstudio.com/updates)
 - [VSCode Proposed APIs](https://github.com/microsoft/vscode/tree/main/src/vscode-dts)
 

@@ -1,134 +1,112 @@
-# AI Skills
+# 🤖 AI Agent Skills
 
-> Cross-platform AI skills system for GitHub Copilot, Claude Code CLI, and Cursor IDE.
+> A structured **AI Skills system** for Copilot-style agents — with a VS Code extension that delivers developer-authored skills into Copilot Chat via **slash commands**.
 
----
+This repo demonstrates how **skills** differ from traditional Copilot **instructions**, and how they can be invoked, composed, and paused explicitly during development workflows.
 
-## Quick Start
+------
 
-```bash
-# 1. Copy skills to home directory
-mkdir -p ~/ai-skills
-cp -r skills ~/ai-skills/
+## Use Agent Skills in VS Code
 
-# 2. Install VSCode extension
-cd ai-skills-loader
-npm install && npm run compile && npm run package
-code --install-extension ai-skills-loader-0.2.0.vsix
+**VSCode Official docs:** [https://code.visualstudio.com/docs/copilot/customization/agent-skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills)
 
-# 3. Use
-# Option A: Cmd+Alt+A → Select skill → Add context → Send
-# Option B: Command Palette → "AI Skills: Sync to Copilot" → Use /skill-name
+------
+
+## Skills vs Copilot Instructions (Quick Summary)
+
+| Aspect     | **Skills**               | **Instructions**                           |
+| ---------- | ------------------------ | ------------------------------------------ |
+| Purpose    | Task-specific workflows  | Global preferences                         |
+| Activation | Explicit (`/skill-name`) | Implicit (always on)                       |
+| Scope      | Single task / phase      | Entire project                             |
+| Structure  | Defined steps + output   | Free-form guidance                         |
+| Visibility | User sees when it runs   | Silent                                     |
+| Examples   | `/demo`, `/run-tests`    | “Use TypeScript”, “Prefer concise answers” |
+
+**Key idea:**
+
+> Instructions shape *how* the AI behaves.
+> Skills define *what* the AI does — deliberately and visibly.
+
+------
+
+## Why Skills Exist
+
+Use **skills** when:
+
+- A task has **repeatable structure**
+- You want **consistent outputs** (plans, reports, PR text)
+- The workflow has **checkpoints or pauses**
+- You want the developer to **explicitly opt in**
+
+Use **instructions** when:
+
+- A preference applies everywhere
+- No structure or phases are needed
+- You don’t want user interaction
+
+------
+
+## The VS Code Extension (Delivery Mechanism)
+
+This repo includes a **local-only VS Code extension** that acts as the bridge between:
+
+- Your **developer-authored skills** (`*.skill.md`)
+- **Copilot Chat** (or equivalent chat surfaces)
+
+The extension:
+
+- Syncs skills into Copilot’s prompt system
+- Allows skills to be invoked via **slash commands**
+- Inserts skill content directly into the chat input
+- Enforces session state (e.g. PAUSE before PROCEED)
+
+> The extension does **not** publish to the Marketplace and does **not** call any models directly.
+
+------
+
+## Skill Types
+
+- **Atomic skills**
+   Small, focused, single-purpose (e.g. `run-tests`, `commit-craft`)
+- **Orchestrator skills**
+   Composite workflows that reference other skills (e.g. `demo-workflow`)
+
+> Not all skills are equal — some *do work*, others *coordinate work*.
+
+------
+
+## Repository Structure (Simplified)
+
 ```
-
----
-
-## Skills vs Instructions
-
-| Aspect          | **Skills**                                   | **Instructions**                   |
-|-----------------|----------------------------------------------|------------------------------------|
-| **Purpose**     | Task-specific workflows with defined outputs | Global coding preferences          |
-| **Activation**  | Explicit — user invokes `/skill-name`        | Implicit — always active           |
-| **Scope**       | Single task                                  | All conversations                  |
-| **Output**      | Structured, visually distinct                | Natural, contextual                |
-| **Examples**    | `/file-anatomy`, `/demo`, `/commit-craft`    | "Use TypeScript", "Prefer functional" |
-| **Location**    | `~/ai-skills/skills/*.skill.md`              | `.github/copilot-instructions.md`  |
-
-### When to Use Each
-
-**Use Skills when:**
-- Task has a repeatable structure
-- Output format should be consistent
-- Workflow has defined phases/steps
-- You want visual confirmation skill is active
-
-**Use Instructions when:**
-- Preference applies to ALL coding tasks
-- No specific output format needed
-- Style/convention guidance
-- Project-wide context
-
-### Example Comparison
-
-**Instruction:** "Follow conventional commits format"
-→ Applied to every commit message, quietly
-
-**Skill:** `/commit-craft`
-→ Explicitly invoked, guides through type/scope/description, shows structured output
-
----
-
-## Project Structure
-
-```
-~/ai-skills/
-├── README.md                 # This file
+.
 ├── skills/
-│   ├── 00-control.skill.md   # Base behavior (auto-included)
-│   ├── 01-file-anatomy.skill.md
-│   ├── 02-pr-diff-analysis.skill.md
-│   ├── 03-commit-craft.skill.md
-│   ├── 04-demo.skill.md      # Full dev workflow
-│   └── TEMPLATE.skill.md
-├── demo/
-│   └── DEMO.md               # Demo guide
-├── docs/
-│   └── ROADMAP.md            # Project roadmap
-└── ai-skills-loader/         # VSCode extension
-    ├── src/extension.ts
-    ├── package.json
-    └── README.md
+│   ├── control.skill.md        # Always prepended (base behavior)
+│   ├── demo-workflow.skill.md  # Orchestrator (demo entry point)
+│   ├── run-tests.skill.md      # Atomic skill
+│   ├── index.md                # Human-readable registry
+│   └── TEMPLATE.skill.md       # Authoring template
+│
+├── vscode-extension/
+│   └── ...                     # Local extension (Copilot delivery)
+│
+└── README.md                   # This file
 ```
 
----
+------
 
-## Skill Format
+## Demo Entry Point
 
-```markdown
----
-name: skill-name
-description: What it does. Triggers on "keyword", "phrase".
-argument-hint: Expected input (shown as placeholder)
----
+For a demo workflow, enter into chat:
 
-# Skill Title
-
-Instructions for the AI...
-
-## Output Format
-Expected structure...
-
-## Rules
-1. Rule one
-2. Rule two
+```
+/demo
 ```
 
----
+This invokes an **orchestrator skill** that:
 
-## Available Skills
-
-| Skill            | Command             | Purpose                           |
-|------------------|---------------------|-----------------------------------|
-| Control          | (auto)              | Base behavior, PLAN→PAUSE→PROCEED |
-| File Anatomy     | `/file-anatomy`     | Visual file structure breakdown   |
-| PR Diff Analysis | `/pr-diff-analysis` | Structured PR review              |
-| Commit Craft     | `/commit-craft`     | Conventional commit guidance      |
-| Demo             | `/demo`             | Full dev workflow with docs       |
-
----
-
-## Documentation
-
-- [Extension README](./ai-skills-loader/README.md) — Installation, commands, config
-- [Demo Guide](./demo/DEMO.md) — How to run the demo
-- [Roadmap](./docs/ROADMAP.md) — Project plans and discoveries
-
----
-
-## Platform Support
-
-| Platform         | Status    | Method                  |
-|------------------|-----------|-------------------------|
-| GitHub Copilot   | ✅ Ready  | Extension + native sync |
-| Claude Code CLI  | 🟡 Manual | Copy to project         |
-| Cursor IDE       | 🟡 Manual | Copy to rules           |
+1. Plans work
+2. Pauses for approval
+3. Proceeds with implementation
+4. Delegates testing to `/run-tests`
+5. Produces PR-ready documentation

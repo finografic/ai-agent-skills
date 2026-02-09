@@ -1,54 +1,105 @@
 ---
 name: template
-description: [REQUIRED] What this skill does. When to trigger it. Include specific trigger words/phrases that should activate this skill. Be comprehensive - this is the primary mechanism for skill selection.
+description: >
+  [REQUIRED] What this skill does and when it should trigger.
+  Include concrete trigger words/phrases — this is the primary
+  mechanism for skill selection.
 ---
 
 # [Skill Name]
 
-[One-line purpose statement]
-
-## Output Format
-
-[Define exact output structure if skill produces formatted output]
-
-```
-[Example output template]
-```
-
-## Rules
-
-1. [Constraint or requirement]
-2. [Constraint or requirement]
-3. [Constraint or requirement]
-
-## Flow Control (if applicable)
-
-**Simple case**: [When to act immediately]
-
-**Complex case**: [When to PLAN → PAUSE → PROCEED]
+Type: Atomic | Orchestrator
+Purpose: [One-line, outcome-focused description]
 
 ---
 
-<!--
-TEMPLATE NOTES (delete when creating real skill):
+## When This Skill Applies
 
-1. YAML Frontmatter:
-   - Only `name` and `description` fields
-   - Description should include trigger words/phrases
-   - No other fields needed
+Trigger phrases:
+- "[phrase 1]"
+- "[phrase 2]"
+- "[phrase 3]"
 
-2. Body Guidelines:
-   - Be concise - AI is smart, don't over-explain
-   - Use examples over explanations
-   - Define output format if consistency matters
-   - Include flow control only if needed
+Context assumptions (if any):
+- [e.g. code selected, PR diff available, repo root known]
 
-3. File Naming:
-   - Format: NN-skill-name.skill.md
-   - NN = load order (00 = always first, like control)
+---
 
-4. Testing:
-   - Paste into AI chat and verify behavior
-   - Check output format matches spec
-   - Verify trigger words activate skill
--->
+## Output (if applicable)
+
+Define the exact structure of the response if consistency matters.
+
+Example output:
+
+[Example output]
+
+If output format is flexible, state that explicitly.
+
+---
+
+## Rules
+
+Non-negotiable constraints this skill must follow.
+
+1. [Hard requirement]
+2. [Hard requirement]
+3. [Hard requirement]
+
+Avoid restating general coding conventions — include only what
+this skill uniquely enforces.
+
+---
+
+## Flow Control (only if required)
+
+Immediate Execution:
+Use when the task is simple, safe, and low-risk.
+Act immediately. Do not pause.
+
+Controlled Execution:
+Use when human confirmation is required.
+
+PLAN
+→ PAUSE (user confirmation)
+→ PROCEED
+
+Specify exactly what is presented at PAUSE and what qualifies as approval.
+
+---
+
+## Dependencies (orchestrator skills only)
+
+List other skills this one explicitly coordinates.
+
+- control (implicit, always prepended)
+- run-tests
+- [other-skill]
+
+Atomic skills should omit this section.
+
+---
+
+TEMPLATE NOTES (delete when creating a real skill):
+
+1. Skill Types
+   - Atomic: single responsibility, reusable, independently triggerable
+   - Orchestrator: composite workflow that coordinates other skills
+
+2. Frontmatter
+   - Only name and description
+   - Description must include trigger phrases
+   - No metadata for ordering or priority
+
+3. File Naming
+   - Atomic skills may use numeric prefixes for load safety
+   - Orchestrator skills should NOT use numeric prefixes
+   - Name files for meaning, not order
+
+4. Control Skill
+   - control is always prepended implicitly
+   - Do not restate its rules unless extending them
+
+5. Authoring Principle
+   - Prefer constraints over explanations
+   - Prefer examples over prose
+   - If a section adds no behavior, remove it

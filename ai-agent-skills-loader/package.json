@@ -1,5 +1,5 @@
 {
-  "name": "ai-skills-loader",
+  "name": "ai-agent-skills-loader",
   "private": true,
   "displayName": "AI Agent Skills Loader",
   "description": "Load AI agent skills into Copilot Chat with native sync support",
@@ -20,7 +20,6 @@
   "icon": "icon.png",
   "files": [
     "out/**",
-    "images/**",
     "package.json",
     "LICENSE",
     "icon.png",
@@ -81,15 +80,6 @@
           "description": "Always include control directives with skills"
         }
       }
-    },
-    "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "ai-agent-skills",
-          "title": "AI Agent Skills",
-          "icon": "images/ai-agent-skills.svg"
-        }
-      ]
     }
   },
   "scripts": {

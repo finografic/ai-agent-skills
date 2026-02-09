@@ -1,11 +1,26 @@
 ---
 name: demo
-description: Full development workflow with planning, execution, testing, and documentation. Triggers on "implement ticket", "jira task", "start development". Orchestrates PLAN→PAUSE→PROCEED with TODO/FIXES documentation.
+description: Full development workflow with planning, execution, testing, and documentation.
+role: orchestrator
+depends-on:
+  - run-tests
 ---
 
 # Development Workflow Skill
 
 Complete workflow for implementing a Jira ticket with documentation, testing, and PR preparation.
+
+## Demo Control Flow
+
+PLAN
+↓
+⏸️ PAUSE (user approval)
+↓
+PROCEED (implementation)
+↓
+⏸️ PAUSE (tests confirmation)
+↓
+FINALIZE
 
 ## Auto-Detected Variables
 
@@ -28,6 +43,7 @@ Complete workflow for implementing a Jira ticket with documentation, testing, an
 ## BEFORE
 
 Constraints for this session:
+
 - Language short and concise. Sacrifice grammar for conciseness.
 - Do not create new linter errors (existing warnings acceptable).
 

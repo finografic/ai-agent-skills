@@ -1,5 +1,5 @@
 {
-  "name": "@finografic/ai-agent-skills",
+  "name": "@fingorafic/ai-agent-skills",
   "version": "0.2.0",
   "private": true,
   "description": "Portable, task-specific AI behavior controls",
