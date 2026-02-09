@@ -68,6 +68,33 @@ function parseSkillFile(filepath: string): Skill | null {
   }
 }
 
+const SKIP_DIRS = new Set(['_meta', '_generators', '_output', 'node_modules']);
+
+function discoverSkillFiles(dir: string): string[] {
+  const results: string[] = [];
+
+  if (!fs.existsSync(dir)) return results;
+
+  const entries = fs.readdirSync(dir);
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry);
+    const stat = fs.statSync(fullPath);
+
+    if (stat.isDirectory()) {
+      if (!SKIP_DIRS.has(entry) && !entry.startsWith('.')) {
+        results.push(...discoverSkillFiles(fullPath));
+      }
+      continue;
+    }
+
+    if (entry.endsWith('.skill.md')) {
+      results.push(fullPath);
+    }
+  }
+
+  return results;
+}
+
 function loadSkills(): Skill[] {
   const config = vscode.workspace.getConfiguration('ai-skills');
   const skillsPath = expandPath(config.get<string>('skillsPath') || '~/ai-agent-skills/skills');
@@ -77,14 +104,11 @@ function loadSkills(): Skill[] {
     return [];
   }
 
-  const files = fs
-    .readdirSync(skillsPath)
-    .filter((f) => f.endsWith('.skill.md'))
-    .sort();
+  const files = discoverSkillFiles(skillsPath).sort();
 
   const skills: Skill[] = [];
   for (const file of files) {
-    const skill = parseSkillFile(path.join(skillsPath, file));
+    const skill = parseSkillFile(file);
     if (skill) skills.push(skill);
   }
 

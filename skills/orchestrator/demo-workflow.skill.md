@@ -1,9 +1,22 @@
 ---
 name: demo
-description: Full development workflow with planning, execution, testing, and documentation.
-role: orchestrator
+version: 1.0.0
+type: orchestrator
+description: >
+  Full development workflow with planning, execution, testing, and documentation.
+triggers:
+  - demo
+  - full workflow
+  - implement ticket
+platforms:
+  - claude-code
+  - cursor
+  - copilot
 depends-on:
   - run-tests
+tags:
+  - workflow
+  - orchestrator
 ---
 
 # Development Workflow Skill

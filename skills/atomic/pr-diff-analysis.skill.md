@@ -1,8 +1,23 @@
 ---
 name: pr-diff-analysis
-description:
-  Analyze pull request diffs for risks, patterns, and review focus areas. Triggers on "analyze PR",
-  "review diff", "PR review", "what changed". Uses PAUSE flow for larger PRs.
+version: 1.0.0
+type: atomic
+description: >
+  Analyze pull request diffs for risks, patterns, and review focus areas.
+  Uses PAUSE flow for larger PRs.
+triggers:
+  - analyze PR
+  - review diff
+  - PR review
+  - what changed
+platforms:
+  - claude-code
+  - cursor
+  - copilot
+depends-on: []
+tags:
+  - git
+  - code-review
 ---
 
 # PR Diff Analysis Skill

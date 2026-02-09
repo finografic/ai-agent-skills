@@ -1,8 +1,22 @@
 ---
 name: commit-craft
-description:
-  Generate conventional commit messages with scope detection and emoji prefixes. Triggers on "commit
-  message", "craft commit", "what should I commit". Produces standardized, copy-ready output.
+version: 1.0.0
+type: atomic
+description: >
+  Generate conventional commit messages with scope detection and emoji prefixes.
+  Produces standardized, copy-ready output.
+triggers:
+  - commit message
+  - craft commit
+  - what should I commit
+platforms:
+  - claude-code
+  - cursor
+  - copilot
+depends-on: []
+tags:
+  - git
+  - workflow
 ---
 
 # Commit Craft Skill

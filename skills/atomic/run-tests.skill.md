@@ -1,7 +1,22 @@
 ---
 name: run-tests
-description: Execute and iterate on unit tests safely. Handles path issues, scoping, and fix cycles. Triggers on "run tests", "fix tests", "test iteration".
-argument-hint: Test file or pattern (optional, defaults to changed files)
+version: 1.0.0
+type: atomic
+description: >
+  Execute and iterate on unit tests safely. Handles path issues, scoping,
+  and fix cycles.
+triggers:
+  - run tests
+  - fix tests
+  - test iteration
+platforms:
+  - claude-code
+  - cursor
+  - copilot
+depends-on: []
+tags:
+  - testing
+  - workflow
 ---
 
 # Run Tests Skill

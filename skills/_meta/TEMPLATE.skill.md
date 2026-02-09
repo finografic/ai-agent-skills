@@ -1,9 +1,21 @@
 ---
 name: template
+version: 1.0.0
+type: atomic
 description: >
   [REQUIRED] What this skill does and when it should trigger.
   Include concrete trigger words/phrases — this is the primary
   mechanism for skill selection.
+triggers:
+  - trigger-phrase-1
+  - trigger-phrase-2
+platforms:
+  - claude-code
+  - cursor
+  - copilot
+depends-on: []
+tags:
+  - category
 ---
 
 # [Skill Name]
@@ -86,14 +98,13 @@ TEMPLATE NOTES (delete when creating a real skill):
    - Orchestrator: composite workflow that coordinates other skills
 
 2. Frontmatter
-   - Only name and description
-   - Description must include trigger phrases
-   - No metadata for ordering or priority
+   - Required: name, description
+   - Recommended: type, version, triggers
+   - Optional: platforms, depends-on, tags
 
 3. File Naming
-   - Atomic skills may use numeric prefixes for load safety
-   - Orchestrator skills should NOT use numeric prefixes
-   - Name files for meaning, not order
+   - Use kebab-case: `my-skill.skill.md`
+   - Place in atomic/ or orchestrator/ based on type
 
 4. Control Skill
    - control is always prepended implicitly

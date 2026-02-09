@@ -1,77 +1,62 @@
 # AI Agent Skills Loader
 
-VSCode extension to load AI agent skills into GitHub Copilot Chat with native sync support.
+VS Code extension that delivers `.skill.md` files into GitHub Copilot Chat. Supports clipboard compose mode and native `/slash-command` sync.
 
-## Features
+## Installation
 
-### 🎯 Skill Loading (Compose Mode)
-
-| Keybinding  | Command                 | Description                                  |
-|-------------|-------------------------|----------------------------------------------|
-| `Cmd+Alt+S` | Load Skill to Clipboard | Copy skill to clipboard                      |
-| `Cmd+Alt+A` | Load & Open Copilot     | Pre-fill skill in chat, ready to add context |
-
-### 🔄 Native Copilot Sync
-
-Sync skills to Copilot's prompts directory for native `/slash-command` access:
-
-| Command                                         | Description                           |
-|-------------------------------------------------|---------------------------------------|
-| `AI Agent Skills: Sync to Copilot (Native)`    | Symlink skills to Copilot prompts dir |
-| `AI Agent Skills: Remove from Copilot`          | Remove synced skills                  |
-| `AI Agent Skills: Show Sync Status`             | Check which skills are synced         |
-| `AI Agent Skills: Open Copilot Prompts Folder`  | Open the native prompts directory     |
-
-## Two Modes of Operation
-
-### Mode 1: Compose (Recommended for Demo)
-
-Best for showing skill value and adding custom context.
-
-```
-Cmd+Alt+A → Select skill → Chat opens with skill pre-filled → Add context → Send
+```bash
+cd ai-agent-skills-loader
+npm install
+npm run compile
+npm run package
+code --install-extension ai-skills-loader-0.2.0.vsix
 ```
 
-**Clean output format:**
+## Two Modes
 
-```markdown
-**⚡ file-anatomy**
+### Compose Mode (Demo-friendly)
 
-# File Anatomy Skill
+Load a skill into Copilot Chat with room to add context before sending.
 
-Display file contents in clearly marked sections. ...
+| Keybinding  | Command                 | What it does                               |
+|-------------|-------------------------|--------------------------------------------|
+| `Cmd+Alt+S` | Load Skill to Clipboard | Pick a skill, copies to clipboard          |
+| `Cmd+Alt+A` | Load & Open Copilot     | Pick a skill, pre-fills chat (no auto-send)|
 
----
+### Native Mode (Daily use)
 
-_Be concise. Simple tasks → act immediately. Complex tasks → PLAN → PAUSE → PROCEED._
-```
+Sync skills to Copilot's prompts directory so they appear as `/slash-commands`.
 
-### Mode 2: Native (Zero-Click Daily Use)
+| Command                                        | What it does                      |
+|------------------------------------------------|-----------------------------------|
+| `AI Agent Skills: Sync to Copilot (Native)`    | Symlink skills to prompts dir     |
+| `AI Agent Skills: Remove from Copilot`         | Remove synced skills              |
+| `AI Agent Skills: Show Sync Status`            | Check which skills are synced     |
+| `AI Agent Skills: Open Copilot Prompts Folder` | Open the native prompts directory |
 
-Best for frequently-used skills.
-
-```
-Run "Sync to Copilot" → Skills become /slash-commands → Use in any chat
-```
-
-After sync, type `/file-anatomy` directly in Copilot Chat!
-
-## Copilot Prompts Directory
-
-| OS          | Path                                               |
-|-------------|-----------------------------------------------------|
-| **macOS**   | `~/Library/Application Support/Code/User/prompts/` |
-| **Windows** | `%APPDATA%\Code\User\prompts`                       |
-| **Linux**   | `~/.config/Code/User/prompts`                       |
+After sync, type `/file-anatomy` directly in Copilot Chat.
 
 ## Configuration
 
-```json
-{
-  "ai-skills.skillsPath": "~/ai-skills/skills",
-  "ai-skills.alwaysIncludeControl": true
-}
-```
+| Setting                       | Default                      | Description                    |
+|-------------------------------|------------------------------|--------------------------------|
+| `ai-skills.skillsPath`       | `~/ai-agent-skills/skills`   | Path to skills directory       |
+| `ai-skills.alwaysIncludeControl` | `true`                    | Prepend control directives     |
+
+## How It Works
+
+1. **Discovery** — Recursively scans the configured `skillsPath` for `*.skill.md` files. Skips `_meta/`, `_generators/`, `_output/` directories.
+2. **Parsing** — Extracts YAML frontmatter (`name`, `description`) and markdown body.
+3. **Payload** — Builds a clean prompt: skill header + body + optional control directives.
+4. **Delivery** — Either copies to clipboard / pre-fills chat (compose), or symlinks to Copilot's prompts dir (native).
+
+## Copilot Prompts Directory
+
+| OS        | Path                                                |
+|-----------|-----------------------------------------------------|
+| macOS     | `~/Library/Application Support/Code/User/prompts/`  |
+| Windows   | `%APPDATA%\Code\User\prompts\`                      |
+| Linux     | `~/.config/Code/User/prompts/`                      |
 
 ## Skill Format
 
@@ -80,7 +65,11 @@ Skills are `*.skill.md` files with YAML frontmatter:
 ```markdown
 ---
 name: my-skill
-description: What this skill does and when to trigger it
+version: 1.0.0
+type: atomic
+description: What this skill does.
+triggers:
+  - keyword
 ---
 
 # Skill Content
@@ -88,12 +77,15 @@ description: What this skill does and when to trigger it
 Instructions for the AI...
 ```
 
-# Installation
+See the [full schema](../skills/_meta/schema.md) for all frontmatter fields.
+
+## Development
 
 ```bash
-cd ai-skills-loader
 npm install
-npm run compile
-npm run package
-code --install-extension ai-skills-loader-0.2.0.vsix
+npm run compile    # build to out/
+npm run watch      # rebuild on change
+npm run package    # create .vsix
 ```
+
+Minimum VS Code version: 1.85.0

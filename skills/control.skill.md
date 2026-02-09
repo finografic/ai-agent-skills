@@ -1,8 +1,20 @@
 ---
 name: control
-description:
-  Core behavior control for all AI interactions. Enforces concise responses and conditional PLAN →
-  PAUSE → PROCEED flow for complex tasks. Always active as base layer.
+version: 1.0.0
+type: control
+description: >
+  Core behavior control for all AI interactions. Enforces concise responses
+  and conditional PLAN → PAUSE → PROCEED flow for complex tasks. Always active
+  as base layer.
+triggers: []
+platforms:
+  - claude-code
+  - cursor
+  - copilot
+depends-on: []
+tags:
+  - behavior
+  - flow-control
 ---
 
 # Control Skill

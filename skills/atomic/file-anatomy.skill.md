@@ -1,9 +1,23 @@
 ---
 name: file-anatomy
-description:
-  Analyze and display file structure with clear visual sections. Triggers on "anatomy", "structure
-  breakdown", "show sections", "dissect file". Demonstrates skill activation with distinctive output
-  format.
+version: 1.0.0
+type: atomic
+description: >
+  Analyze and display file structure with clear visual sections. Demonstrates
+  skill activation with distinctive output format.
+triggers:
+  - anatomy
+  - structure breakdown
+  - show sections
+  - dissect file
+platforms:
+  - claude-code
+  - cursor
+  - copilot
+depends-on: []
+tags:
+  - analysis
+  - visualization
 ---
 
 # File Anatomy Skill
