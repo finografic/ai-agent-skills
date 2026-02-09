@@ -34,5 +34,17 @@
     "MD025": false,
     "MD041": false,
     "MD060": false
-  }
+  },
+
+  // Built-in VS Code Markdown Preview
+  "markdown.styles": [
+    ".vscode/markdown-claude.css"
+  ],
+
+  // Markdown Preview Enhanced extension
+  "markdown-preview-enhanced.styles": [
+    ".vscode/markdown-claude.css"
+  ],
+  "markdown-preview-enhanced.codeBlockTheme": "github.css",
+  "markdown-preview-enhanced.previewTheme": "monokai.css"
 }
