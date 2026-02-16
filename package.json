@@ -27,17 +27,35 @@
     "compile": "npm run compile --workspaces",
     "watch": "npm run watch --workspaces",
     "package": "npm run package --workspace=ai-agent-skills-loader",
-    "format": "dprint fmt --diff",
-    "format:check": "dprint check",
+    "·········· LINTING": "···················································",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint.fix": "eslint . --fix",
+    "·········· FORMATTING": "················································",
+    "format": "dprint fmt --diff",
+    "format.check": "dprint check",
+    "·········· TESTING": "···················································",
     "test": "vitest run",
     "test:watch": "vitest",
     "deps:update": "node scripts/update-deps.mjs",
-    "prepare": "simple-git-hooks"
+    "·········· PUBLISH.GITHUB": "············································",
+    "release.github.patch": "pnpm run release.check && pnpm version patch && git push --follow-tags",
+    "release.github.minor": "pnpm run release.check && pnpm version minor && git push --follow-tags",
+    "release.github.major": "pnpm run release.check && pnpm version major && git push --follow-tags",
+    "release.check": "pnpm format.check && pnpm lint.fix && pnpm typecheck && pnpm test.run",
+    "release.publish": "pnpm publish --registry https://npm.pkg.github.com",
+    "·········· UTILS": "·····················································",
+    "tsc.debug": "tsc --pretty --project tsconfig.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "·········· HOOKS": "·····················································",
+    "prepack": "pnpm build",
+    "prepare": "simple-git-hooks",
+    "dev.cli": "NODE_ENV=development tsx src/cli.ts --"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@stylistic/eslint-plugin": "^5.8.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.4.1",
@@ -55,15 +73,15 @@
     "vitest": "^4.0.18"
   },
   "lint-staged": {
-    "*.{ts,tsx,js,mjs,cjs}": [
+    "*.{ts,tsx,js,jsx,mjs,cjs}": [
       "dprint fmt --allow-no-files",
       "eslint --fix"
     ],
-    "*.{md,json,yml,yaml}": [
+    "*.{json,jsonc,md,yml,yaml,toml}": [
       "dprint fmt --allow-no-files"
     ]
   },
   "simple-git-hooks": {
-    "pre-commit": "npx lint-staged"
+    "pre-commit": "npx lint-staged --allow-empty"
   }
 }

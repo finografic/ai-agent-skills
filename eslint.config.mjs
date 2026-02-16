@@ -3,6 +3,7 @@ import tsPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 import markdownlintPlugin from 'eslint-plugin-markdownlint';
 import markdownlintParser from 'eslint-plugin-markdownlint/parser.js';
+import stylistic from '@stylistic/eslint-plugin';
 import globals from 'globals';
 
 export default [
@@ -50,6 +51,7 @@ export default [
     ignores: ['skills/**', '**/*.skill.md'],
     plugins: {
       markdownlint: markdownlintPlugin,
+      stylistic,
     },
     languageOptions: {
       parser: markdownlintParser,
@@ -66,6 +68,11 @@ export default [
       'markdownlint/md040': 'off', // Fenced code language
       'markdownlint/md041': 'off', // First line heading
       'markdownlint/md043': 'off', // Required heading structure
+
+      // Formatting consistency
+      'stylistic/no-multiple-empty-lines': ['error', { max: 1, maxEOF: 0, maxBOF: 0 }],
+      'stylistic/no-trailing-spaces': 'error',
+      'stylistic/no-multi-spaces': ['error', { exceptions: { Property: true } }],
     },
   },
 ];
